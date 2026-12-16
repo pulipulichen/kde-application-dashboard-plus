@@ -43,6 +43,7 @@ DashboardPlus.DashboardWindow {
     property var widgetExplorer: null
 
     keyEventProxy: searchField
+    suppressSearchKeys: desktopHeader.capturingKeys
     backgroundColor: Qt.rgba(0, 0, 0, 0.737)
 
     onKeyEscapePressed: {
@@ -54,6 +55,9 @@ DashboardPlus.DashboardWindow {
     }
 
     onVisibleChanged: {
+        if (!visible) {
+            desktopHeader.dismiss();
+        }
         tabBar.activeTab = 0;
         reset();
 
@@ -261,6 +265,38 @@ DashboardPlus.DashboardWindow {
 
             Keys.onDownPressed: {
                 mainColumn.tryActivate(0, 0);
+            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            z: 10
+            visible: desktopHeader.editing
+            acceptedButtons: Qt.AllButtons
+            onPressed: function(mouse) {
+                desktopHeader.finishEditing(true);
+                mouse.accepted = false; // Deliver the click to its original target.
+            }
+        }
+
+        VirtualDesktopHeader {
+            id: desktopHeader
+            z: 11
+            x: middleRow.x + favoritesColumn.x + favoritesColumnLabel.x
+            y: searchField.y + (searchField.height - height) / 2
+            width: Math.max(0, Math.min(favoritesColumnLabel.width,
+                (tabBar.visible ? Math.min(tabBar.x, searchField.x) : searchField.x)
+                - x - PlasmaCore.Units.smallSpacing))
+            configuration: plasmoid.configuration
+            onEditingFinished: {
+                if (!root.visible) {
+                    return;
+                }
+                if (root.searching) {
+                    searchField.forceActiveFocus();
+                } else {
+                    root.focusInitialItem();
+                }
             }
         }
 

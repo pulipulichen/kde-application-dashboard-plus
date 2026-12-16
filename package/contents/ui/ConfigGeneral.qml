@@ -28,6 +28,7 @@ Kirigami.FormLayout {
 
     property alias cfg_appNameFormat: appNameFormat.currentIndex
     property alias cfg_limitDepth: limitDepth.checked
+    property alias cfg_showVirtualDesktopName: showVirtualDesktopName.checked
     property alias cfg_alphaSort: alphaSort.checked
     property alias cfg_showIconsRootLevel: showIconsRootLevel.checked
 
@@ -161,6 +162,14 @@ Kirigami.FormLayout {
         Kirigami.FormData.label: i18n("Behavior:")
 
         text: i18n("Sort applications alphabetically")
+    }
+
+    CheckBox {
+        id: showVirtualDesktopName
+
+        visible: configGeneral.isDash
+
+        text: i18n("Show virtual desktop name")
     }
 
     CheckBox {

@@ -19,6 +19,13 @@
       <default></default>
     </entry>
 
+    <entry name="showVirtualDesktopName" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="desktopIcons" type="String">
+      <default>{}</default>
+    </entry>
+
     <entry name="appNameFormat" type="Int">
       <label>The format used in the display of application names: 0 = NameOnly, 1 = GenericNameOnly, 2 = NameAndGenericName, 3 = GenericNameAndName</label>
       <default>0</default>

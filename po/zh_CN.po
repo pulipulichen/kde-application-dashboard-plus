@@ -214,3 +214,35 @@ msgstr "编辑应用程序…"
 #, kde-format
 msgid "Clear search"
 msgstr "清除搜索"
+
+msgid "Show virtual desktop name"
+msgstr "显示虚拟桌面名称"
+
+msgid "Change desktop icon"
+msgstr "更改桌面图标"
+
+msgid "Add desktop icon"
+msgstr "添加桌面图标"
+
+msgid "Rename virtual desktop"
+msgstr "重命名虚拟桌面"
+
+msgid "Remove desktop icon"
+msgstr "移除桌面图标"
+
+#, kde-format
+msgid "Reset to %1"
+msgstr "重置为 %1"
+
+msgid "Could not save the desktop name."
+msgstr "无法保存桌面名称。"
+
+msgid "Choose desktop icon"
+msgstr "选择桌面图标"
+
+msgid "Reset virtual desktop"
+msgstr "重置虚拟桌面"
+
+#, kde-format
+msgid "Reset the name to %1 and remove its custom icon?"
+msgstr "要将名称重置为 %1 并移除自定义图标吗？"

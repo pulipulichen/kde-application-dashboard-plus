@@ -215,3 +215,35 @@ msgstr "アプリケーションを編集..."
 #, kde-format
 msgid "Clear search"
 msgstr "検索をクリア"
+
+msgid "Show virtual desktop name"
+msgstr "仮想デスクトップ名を表示"
+
+msgid "Change desktop icon"
+msgstr "デスクトップのアイコンを変更"
+
+msgid "Add desktop icon"
+msgstr "デスクトップにアイコンを追加"
+
+msgid "Rename virtual desktop"
+msgstr "仮想デスクトップの名前を変更"
+
+msgid "Remove desktop icon"
+msgstr "デスクトップのアイコンを削除"
+
+#, kde-format
+msgid "Reset to %1"
+msgstr "%1 にリセット"
+
+msgid "Could not save the desktop name."
+msgstr "デスクトップ名を保存できませんでした。"
+
+msgid "Choose desktop icon"
+msgstr "デスクトップのアイコンを選択"
+
+msgid "Reset virtual desktop"
+msgstr "仮想デスクトップをリセット"
+
+#, kde-format
+msgid "Reset the name to %1 and remove its custom icon?"
+msgstr "名前を %1 に戻し、カスタムアイコンを削除しますか？"

@@ -11,6 +11,7 @@ class DashboardWindow : public QQuickWindow
     Q_PROPERTY(QQuickItem *mainItem READ mainItem WRITE setMainItem NOTIFY mainItemChanged)
     Q_PROPERTY(QQuickItem *visualParent READ visualParent WRITE setVisualParent NOTIFY visualParentChanged)
     Q_PROPERTY(QQuickItem *keyEventProxy READ keyEventProxy WRITE setKeyEventProxy NOTIFY keyEventProxyChanged)
+    Q_PROPERTY(bool suppressSearchKeys MEMBER m_suppressSearchKeys NOTIFY suppressSearchKeysChanged)
     Q_PROPERTY(QColor backgroundColor READ color WRITE setColor NOTIFY backgroundColorChanged)
 public:
     explicit DashboardWindow(QWindow *parent = nullptr);
@@ -28,12 +29,14 @@ Q_SIGNALS:
     void mainItemChanged();
     void visualParentChanged();
     void keyEventProxyChanged();
+    void suppressSearchKeysChanged();
     void keyEscapePressed();
 protected:
     bool event(QEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
 private:
     void syncScreen();
+    bool m_suppressSearchKeys = false;
     QPointer<QQuickItem> m_mainItem;
     QPointer<QQuickItem> m_visualParent;
     QPointer<QQuickItem> m_keyEventProxy;

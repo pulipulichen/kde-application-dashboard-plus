@@ -108,6 +108,11 @@ bool DashboardWindow::event(QEvent *e)
 
 void DashboardWindow::keyPressEvent(QKeyEvent *e)
 {
+    if (m_suppressSearchKeys) {
+        QQuickWindow::keyPressEvent(e);
+        return;
+    }
+
     const bool composing = m_keyEventProxy && m_keyEventProxy->property("inputMethodComposing").toBool();
     if (e->key() == Qt::Key_Escape && !composing) {
         Q_EMIT keyEscapePressed();
